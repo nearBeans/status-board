@@ -1,12 +1,117 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --grid-unit: 8px;
+  --space-0: 0;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-7: 56px;
+  --space-8: 64px;
+  --space-9: 72px;
+  --space-10: 80px;
+  --space-11: 88px;
+  --space-12: 96px;
+
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f7f8f7;
+  --color-neutral-100: #ecefed;
+  --color-neutral-200: #d9dfdb;
+  --color-neutral-500: #68736c;
+  --color-neutral-700: #354139;
+  --color-neutral-900: #17211a;
+  --color-accent: #18794e;
+  --color-accent-subtle: #e5f3eb;
+  --color-success: #18794e;
+  --color-warning: #a45b08;
+  --color-danger: #c43232;
+  --color-info: #2367a8;
+
+  --background: var(--color-neutral-0);
+  --foreground: var(--color-neutral-900);
+  --surface: var(--color-neutral-50);
+  --surface-elevated: var(--color-neutral-0);
+  --border: var(--color-neutral-200);
+  --muted: var(--color-neutral-500);
+  --primary: var(--color-accent);
+  --primary-foreground: var(--color-neutral-0);
+
+  --hero-background: #17211a;
+  --hero-foreground: #f1f4f2;
+  --hero-muted: #a0aaa3;
+  --hero-border: #2c3a30;
+  --hero-accent: #67c694;
+
+  --font-family-sans: var(--font-geist-sans), sans-serif;
+  --font-family-mono: var(--font-geist-mono), monospace;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 20px;
+  --font-size-xl: 24px;
+  --font-size-2xl: 32px;
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --border-width: 1px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px rgb(23 33 26 / 8%);
+  --shadow-md: 0 4px 12px rgb(23 33 26 / 10%);
+
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1200px;
+
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --duration-slow: 320ms;
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: dark;
+
+    --color-neutral-0: #111713;
+    --color-neutral-50: #19221c;
+    --color-neutral-100: #263129;
+    --color-neutral-200: #354139;
+    --color-neutral-500: #a0aaa3;
+    --color-neutral-700: #c5cdc7;
+    --color-neutral-900: #f1f4f2;
+    --color-accent: #67c694;
+    --color-accent-subtle: #1c3b2b;
+    --color-success: #67c694;
+    --color-warning: #f0ad57;
+    --color-danger: #ff7777;
+    --color-info: #78b8f2;
+
+    --background: var(--color-neutral-0);
+    --foreground: var(--color-neutral-900);
+    --surface: var(--color-neutral-50);
+    --surface-elevated: var(--color-neutral-100);
+    --border: var(--color-neutral-200);
+    --muted: var(--color-neutral-500);
+    --primary: var(--color-accent);
+    --primary-foreground: var(--color-neutral-0);
+
+    --hero-background: #16241b;
+    --hero-foreground: #f1f4f2;
+    --hero-muted: #a0aaa3;
+    --hero-border: #2e4536;
+    --hero-accent: #67c694;
   }
 }
 
@@ -26,7 +131,7 @@ body {
   flex-direction: column;
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-family-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -42,8 +147,18 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
+
